@@ -9,6 +9,7 @@ import type { getExerciseHistory } from "../application/get-exercise-history.use
 import type { getLastSet } from "../application/get-last-set.use-case";
 import type { logSet } from "../application/log-set.use-case";
 import type { startSession } from "../application/start-session.use-case";
+import type { getMuscleBalance } from "../application/get-muscle-balance.use-case";
 
 const addExerciseSchema = z.object({
   exerciseId: z.string().min(1, "exerciseId es requerido"),
@@ -34,6 +35,7 @@ export function createWorkoutsController(deps: {
   getLastSet: ReturnType<typeof getLastSet>;
   getExerciseHistory: ReturnType<typeof getExerciseHistory>;
   getDashboardSummary: ReturnType<typeof getDashboardSummary>;
+  getMuscleBalance: ReturnType<typeof getMuscleBalance>;
 }) {
   return {
     async getActive(req: Request, res: Response) {
@@ -94,6 +96,11 @@ export function createWorkoutsController(deps: {
     async dashboard(req: Request, res: Response) {
       const summary = await deps.getDashboardSummary(req.userId as string);
       res.json(summary);
+    },
+
+        async muscleBalance(req: Request, res: Response) {
+      const balance = await deps.getMuscleBalance(req.userId as string);
+      res.json(balance);
     },
   };
 }

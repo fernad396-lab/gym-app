@@ -5,6 +5,7 @@ import type {
   WorkoutExercise,
   WorkoutSession,
   WorkoutSet,
+  MuscleSetRecord,
 } from "./workout.entity";
 
 export interface WorkoutRepository {
@@ -20,4 +21,5 @@ export interface WorkoutRepository {
   getLastSet(userId: string, exerciseId: string): Promise<WorkoutSet | null>;
   getExerciseHistory(userId: string, exerciseId: string, limit: number): Promise<ExerciseHistoryEntry[]>;
   listFinishedSessionSummaries(userId: string, limit: number): Promise<FinishedSessionSummary[]>;
+  listMuscleSetRecords(userId: string, since: Date): Promise<MuscleSetRecord[]>;
 }

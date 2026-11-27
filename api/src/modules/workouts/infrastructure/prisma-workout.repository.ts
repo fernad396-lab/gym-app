@@ -6,6 +6,7 @@ import type {
   WorkoutExercise,
   WorkoutSession,
   WorkoutSet,
+  MuscleSetRecord,
 } from "../domain/workout.entity";
 import type { WorkoutRepository } from "../domain/workout.repository";
 
@@ -129,4 +130,29 @@ export class PrismaWorkoutRepository implements WorkoutRepository {
       setCount: session.exercises.reduce((sum, exercise) => sum + exercise._count.sets, 0),
     }));
   }
+
+    async listMuscleSetRecords(userId: string, since: Date): Promise<MuscleSetRecord[]> {
+    const sets = await this.prisma.workoutSet.findMany({
+      where: {
+        workoutExercise: {
+          session: { userId, finishedAt: { not: null }, startedAt: { gte: since } },
+        },
+      },
+      select: {
+        workoutExercise: {
+          select: {
+            sessionId: true,
+            session: { select: { startedAt: true } },
+            exercise: { select: { primaryMuscle: true } },
+          },
+        },
+      },
+    });
+
+    return sets.map((set) => ({
+      primaryMuscle: set.workoutExercise.exercise.primaryMuscle,
+      sessionId: set.workoutExercise.sessionId,
+      performedAt: set.workoutExercise.session.startedAt,
+    }));
+  } 
 }

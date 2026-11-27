@@ -49,3 +49,9 @@ export interface FinishedSessionSummary {
   exerciseCount: number;
   setCount: number;
 }
+
+export interface MuscleSetRecord {
+  primaryMuscle: string;
+  sessionId: string;
+  performedAt: Date;
+}

@@ -289,3 +289,42 @@ Notas de campos:
 | Código | Motivo |
 | ------ | ------ |
 | 401 `UNAUTHORIZED` | Falta o es inválido el access token |
+
+
+### `GET /api/workouts/muscle-balance`
+
+**Autenticación:** Requiere Bearer token
+
+Reparto de las series del usuario por grupo muscular durante los últimos 7 días corridos, y aviso de los grupos que lleva varias semanas sin trabajar. Solo cuentan las series de sesiones **finalizadas** (`finishedAt` no nulo), igual que el dashboard.
+
+**Respuesta exitosa (200):**
+
+```json
+{
+  "periodDays": 7,
+  "totalSets": 27,
+  "groups": [
+    { "group": "chest", "sets": 8, "percentage": 29.6 },
+    { "group": "back", "sets": 6, "percentage": 22.2 },
+    { "group": "legs", "sets": 0, "percentage": 0 },
+    { "group": "shoulders", "sets": 5, "percentage": 18.5 },
+    { "group": "arms", "sets": 6, "percentage": 22.2 },
+    { "group": "core", "sets": 2, "percentage": 7.4 }
+  ],
+  "neglected": ["legs"]
+}
+```
+
+**Notas de campos:**
+
+- `groups` siempre trae los 6 grupos, en este orden: `chest`, `back`, `legs`, `shoulders`, `arms`, `core`. Los valores de `group` son claves canónicas en inglés; la traducción queda a cargo del cliente.
+- `percentage` es el porcentaje de `totalSets` con un decimal. Si `totalSets` es 0, todos los porcentajes son 0.
+- Los músculos del catálogo se agrupan así: `back` incluye Back, Lats, Lower Back y Upper Back; `legs` incluye Quads, Hamstrings, Glutes, Calves, Adductors, Hips, Legs y Posterior Chain; `shoulders` incluye Shoulders y Rear Delts; `arms` incluye Biceps, Triceps y Forearms. Mobility no cuenta para ningún grupo.
+- `neglected` lista los grupos sin series en los últimos 21 días. Solo se informa si el usuario tiene al menos 3 sesiones finalizadas con series en ese período; si no, viene vacío.
+- `totalSets` cuenta solo las series que pertenecen a alguno de los 6 grupos (las de Mobility no cuentan), por eso puede ser menor que `setsThisWeek` del dashboard.
+
+**Errores posibles:**
+
+| Código | Motivo |
+|---|---|
+| 401 `UNAUTHORIZED` | Falta o es inválido el access token |

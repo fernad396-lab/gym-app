@@ -14,6 +14,7 @@ import type { WorkoutModulePorts } from "../application/ports";
 import { startSession } from "../application/start-session.use-case";
 import { createWorkoutsController } from "./workouts.controller";
 import { PrismaWorkoutRepository } from "./prisma-workout.repository";
+import { getMuscleBalance } from "../application/get-muscle-balance.use-case";
 
 const ports: WorkoutModulePorts = {
   workoutRepository: new PrismaWorkoutRepository(prisma),
@@ -28,6 +29,7 @@ const controller = createWorkoutsController({
   getLastSet: getLastSet(ports),
   getExerciseHistory: getExerciseHistory(ports),
   getDashboardSummary: getDashboardSummary(ports),
+  getMuscleBalance: getMuscleBalance(ports),
 });
 
 const authMiddleware = createAuthMiddleware(usersModule.ports.tokenService);
@@ -43,3 +45,4 @@ workoutsRouter.post("/workout-exercises/:workoutExerciseId/sets", asyncHandler(c
 workoutsRouter.get("/exercises/:exerciseId/last-set", asyncHandler(controller.lastSet));
 workoutsRouter.get("/exercises/:exerciseId/history", asyncHandler(controller.history));
 workoutsRouter.get("/dashboard", asyncHandler(controller.dashboard));
+workoutsRouter.get("/muscle-balance", asyncHandler(controller.muscleBalance));
