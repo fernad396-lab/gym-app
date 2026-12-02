@@ -8,6 +8,7 @@ import { authRouter, usersRouter } from "../../modules/users/infrastructure/user
 import { workoutsRouter } from "../../modules/workouts/infrastructure/workouts.routes";
 import { docsRouter } from "./docs.routes";
 import { errorMiddleware } from "./errorMiddleware";
+import { mesocyclesRouter } from "../../modules/mesocycles/infrastructure/mesocycles.routes";
 
 export function createApp(): Express {
   const app = express();
@@ -29,6 +30,7 @@ export function createApp(): Express {
   app.use("/api/users", usersRouter);
   app.use("/api/workouts", workoutsRouter);
   app.use("/api/favorites", favoritesRouter);
+  app.use("/api/mesocycles", mesocyclesRouter);
 
   app.use("/docs", docsRouter);
 

@@ -8,6 +8,7 @@ API REST para una app de gimnasio: catálogo de ejercicios, autenticación de us
 - [Ejercicios](/docs/ejercicios) — catálogo de ejercicios, filtros, atribución.
 - [Entrenamientos](/docs/entrenamientos) — sesiones, series, historial, dashboard.
 - [Favoritos](/docs/favoritos) — marcar/desmarcar ejercicios favoritos.
+- [Mesociclos](/docs/mesociclos) — planes por bloques de 4 a 8 semanas con progresión y semana de descarga.
 
 ## Base URL
 

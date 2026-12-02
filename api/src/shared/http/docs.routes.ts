@@ -18,6 +18,7 @@ const PAGES: Record<string, string> = {
   ejercicios: "Ejercicios",
   entrenamientos: "Entrenamientos",
   favoritos: "Favoritos",
+  mesociclos: "Mesociclos",
 };
 
 function renderPage(title: string, bodyHtml: string): string {
@@ -130,6 +131,7 @@ function renderPage(title: string, bodyHtml: string): string {
   <a href="/docs/ejercicios">Ejercicios</a>
   <a href="/docs/entrenamientos">Entrenamientos</a>
   <a href="/docs/favoritos">Favoritos</a>
+  <a href="/docs/mesociclos">Mesociclos</a>
 </nav>
 <main>
 ${bodyHtml}

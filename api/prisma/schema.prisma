@@ -41,6 +41,7 @@ model User {
   refreshTokens RefreshToken[]
   workoutSessions WorkoutSession[]
   favorites     Favorite[]
+  mesocycles    Mesocycle[]
 }
 
 model WorkoutSession {
@@ -103,4 +104,30 @@ model RefreshToken {
   user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId])
+}
+
+model Mesocycle {
+  id         String          @id @default(cuid())
+  userId     String
+  status     String          @default("active")
+  totalWeeks Int
+  startedAt  DateTime        @default(now())
+  endedAt    DateTime?
+  user       User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  weeks      MesocycleWeek[]
+
+  @@index([userId, status])
+}
+
+model MesocycleWeek {
+  id           String    @id @default(cuid())
+  mesocycleId  String
+  weekNumber   Int
+  phase        String
+  setsPerGroup Int
+  targetRir    Int
+  targetRpe    Int
+  mesocycle    Mesocycle @relation(fields: [mesocycleId], references: [id], onDelete: Cascade)
+
+  @@unique([mesocycleId, weekNumber])
 }
