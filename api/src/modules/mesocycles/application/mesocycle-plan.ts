@@ -24,7 +24,7 @@ const START_RIR = 4;
 const END_RIR = 1;
 const DELOAD_VOLUME_FACTOR = 0.5;
 const DELOAD_RIR = 4;
-const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
+export const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
 
 export function generateMesocyclePlan(totalWeeks: number): PlannedWeek[] {
   if (!Number.isInteger(totalWeeks) || totalWeeks < MIN_WEEKS || totalWeeks > MAX_WEEKS) {

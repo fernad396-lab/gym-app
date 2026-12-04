@@ -25,3 +25,15 @@ export interface NewMesocycleWeek {
   targetRir: number;
   targetRpe: number;
 }
+
+export interface MesocycleSetRecord {
+  sessionId: string;
+  performedAt: Date;
+  exerciseId: string;
+  exerciseName: string;
+  exerciseType: string;
+  primaryMuscle: string;
+  weightKg: number | null;
+  reps: number | null;
+  durationSeconds: number | null;
+}

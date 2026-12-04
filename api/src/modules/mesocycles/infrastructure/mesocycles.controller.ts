@@ -5,6 +5,7 @@ import type { cancelMesocycle } from "../application/cancel-mesocycle.use-case";
 import type { createMesocycle } from "../application/create-mesocycle.use-case";
 import type { getCurrentMesocycle } from "../application/get-current-mesocycle.use-case";
 import { DEFAULT_WEEKS, MAX_WEEKS, MIN_WEEKS } from "../application/mesocycle-plan";
+import type { getMesocycleProgress } from "../application/get-mesocycle-progress.use-case";
 
 const weeksMessage = `weeks debe ser un entero entre ${MIN_WEEKS} y ${MAX_WEEKS}`;
 
@@ -21,6 +22,7 @@ export function createMesocyclesController(deps: {
   createMesocycle: ReturnType<typeof createMesocycle>;
   getCurrentMesocycle: ReturnType<typeof getCurrentMesocycle>;
   cancelMesocycle: ReturnType<typeof cancelMesocycle>;
+  getMesocycleProgress: ReturnType<typeof getMesocycleProgress>;
 }) {
   return {
     async create(req: Request, res: Response) {
@@ -40,6 +42,11 @@ export function createMesocyclesController(deps: {
     async cancel(req: Request, res: Response) {
       const mesocycle = await deps.cancelMesocycle(req.userId as string, req.params.mesocycleId as string);
       res.json(mesocycle);
+    },
+
+        async progress(req: Request, res: Response) {
+      const progress = await deps.getMesocycleProgress(req.userId as string, req.params.mesocycleId as string);
+      res.json(progress);
     },
   };
 }

@@ -9,6 +9,7 @@ import { getCurrentMesocycle } from "../application/get-current-mesocycle.use-ca
 import type { MesocycleModulePorts } from "../application/ports";
 import { createMesocyclesController } from "./mesocycles.controller";
 import { PrismaMesocycleRepository } from "./prisma-mesocycle.repository";
+import { getMesocycleProgress } from "../application/get-mesocycle-progress.use-case";
 
 const ports: MesocycleModulePorts = {
   mesocycleRepository: new PrismaMesocycleRepository(prisma),
@@ -18,6 +19,7 @@ const controller = createMesocyclesController({
   createMesocycle: createMesocycle(ports),
   getCurrentMesocycle: getCurrentMesocycle(ports),
   cancelMesocycle: cancelMesocycle(ports),
+  getMesocycleProgress: getMesocycleProgress(ports),
 });
 
 const authMiddleware = createAuthMiddleware(usersModule.ports.tokenService);
@@ -28,3 +30,4 @@ mesocyclesRouter.use(authMiddleware);
 mesocyclesRouter.post("/", asyncHandler(controller.create));
 mesocyclesRouter.get("/current", asyncHandler(controller.current));
 mesocyclesRouter.post("/:mesocycleId/cancel", asyncHandler(controller.cancel));
+mesocyclesRouter.get("/:mesocycleId/progress", asyncHandler(controller.progress));
